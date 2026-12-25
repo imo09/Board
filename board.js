@@ -1,4 +1,4 @@
-/* [board] 1.6 - come si comporta la pagina.
+/* [board] 1.7 - come si comporta la pagina.
    I contenuti (app, skill, descrizioni) stanno in index.html: per aggiungerne non serve toccare questo file. */
 (function () {
   'use strict';
@@ -15,21 +15,21 @@
     come: 'How it works', contiene: 'Contents', leggi: 'Read all', sintesi: 'Summary', copia: 'Copy text', copiato: 'Copied',
     nonCopiato: 'Copy failed', scarica: 'Download .', carico: 'Loading', errore: 'File not reachable: try again when online.',
     esempio: 'example', tipoSkill: 'Markdown skill', chiudi: 'Close', minuti: function (n) { return 'About ' + n + ' min read.'; },
-    condividi: 'Share', tocco: 'On tap: open the app right away', chiudiAvviso: 'Close notice'
+    condividi: 'Share', prendi: 'Download', tocco: 'On tap: open the app right away', chiudiAvviso: 'Close notice'
   } : {
     apri: 'Apri', notaTocco: "Oppure tocca di nuovo l'icona.", notaRapido: "Tieni premuta un'icona per rivedere questi dettagli.",
     ios: "Su iPhone si apre nel browser, con dati separati: l'app installata si apre dalla schermata Home.",
     come: 'Come funziona', contiene: 'Contiene', leggi: 'Leggi tutto', sintesi: 'Sintesi', copia: 'Copia testo', copiato: 'Copiato',
     nonCopiato: 'Copia non riuscita', scarica: 'Scarica .', carico: 'Caricamento', errore: 'File non raggiungibile: riprova con la rete attiva.',
     esempio: 'esempio', tipoSkill: 'skill in Markdown', chiudi: 'Chiudi', minuti: function (n) { return 'Circa ' + n + ' min di lettura.'; },
-    condividi: 'Condividi', tocco: "Al tocco: apri subito l'app", chiudiAvviso: 'Chiudi avviso'
+    condividi: 'Condividi', prendi: 'Scarica', tocco: "Al tocco: apri subito l'app", chiudiAvviso: 'Chiudi avviso'
   };
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   // Scorciatoie dalla pressione lunga sull'icona di [board] (Android): ?apri=folio porta subito a folio
   var chiesta = new URLSearchParams(location.search).get('apri');
   var meta = /^[a-z]+$/.test(chiesta || '') && $('.app[data-id="' + chiesta + '"]');
-  if (meta) { location.replace(meta.href); return; }
+  if (meta && !daScaricare(meta)) { location.replace(meta.href); return; }
 
   // Funziona anche senza rete; le skill vengono salvate appena il service worker è attivo
   if ('serviceWorker' in navigator) {
@@ -41,6 +41,9 @@
     if (navigator.serviceWorker.controller) setTimeout(riscalda, 1200);
     else navigator.serviceWorker.addEventListener('controllerchange', function () { setTimeout(riscalda, 300); }, { once: true });
   }
+
+  // App che non si apre ma si scarica (per esempio un APK): ha l'attributo download
+  function daScaricare(v) { return v.hasAttribute('download'); }
 
   function traduci(radice) {
     if (EN) $$('[data-en]', radice).forEach(function (n) { n.textContent = n.getAttribute('data-en'); });
@@ -104,19 +107,21 @@
     lettura = false;
     P.classList.remove('lettura');
     document.body.classList.remove('lettura');
-    pSotto.textContent = categoria(v) + new URL(v.href).hostname;
+    var file = daScaricare(v);
+    pSotto.textContent = categoria(v) + (v.dataset.sotto ? (EN && v.dataset.sottoEn) || v.dataset.sotto : new URL(v.href).hostname);
     pCorpo.innerHTML = '';
     pCorpo.appendChild(v.parentNode.querySelector('template.info').content.cloneNode(true));
     traduci(pCorpo);
     var ul = $('ul', pCorpo);
     if (ul) ul.insertAdjacentHTML('beforebegin', '<h3 class="p-etichetta">' + T.come + '</h3>');
-    pAzioni.innerHTML = '<a class="btn primario" id="pApri" href="' + esc(v.href) + '">' + esc(T.apri + ' ' + pNome.textContent) + '</a>' +
-      '<p class="p-nota" id="pNota"></p>' + (IOS ? '<p class="p-nota">' + T.ios + '</p>' : '');
+    pAzioni.innerHTML = '<a class="btn primario" id="pApri" href="' + esc(v.href) + '"' + (file ? ' download' : '') + '>' +
+      esc((file ? T.prendi : T.apri) + ' ' + pNome.textContent) + '</a>' +
+      '<p class="p-nota" id="pNota"></p>' + (IOS && !file ? '<p class="p-nota">' + T.ios + '</p>' : '');
     nota();
     pCorpo.scrollTop = 0;
   }
   function categoria(v) { var cat = v.closest('.categoria'); return cat ? $('.sez-titolo', cat).textContent + ' - ' : ''; }
-  function nota() { var n = $('#pNota'); if (n) n.textContent = rapido.checked ? T.notaRapido : T.notaTocco; }
+  function nota() { var n = $('#pNota'); if (n) n.textContent = rapido.checked && !(corrente && daScaricare(corrente)) ? T.notaRapido : T.notaTocco; }
 
   function dettagliSkill(v) {
     // si scarica il file della skill: il .skill con tutti i file collegati, oppure il solo .md
@@ -283,7 +288,8 @@
     var v = e.target.closest('.voce');
     if (v) {
       if (v.classList.contains('app')) {
-        if (rapido.checked || corrente === v || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        // un file da scaricare mostra sempre prima i dettagli, anche con l'interruttore su Apri
+        if ((rapido.checked && !daScaricare(v)) || corrente === v || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         mostra(v);
       } else if (corrente === v) {

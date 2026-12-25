@@ -28,7 +28,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  // i file da installare (APK) non si tengono in copia: si scarica sempre l'ultimo, dalla rete
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || /\.apk$/i.test(new URL(r.url).pathname)) return;
   // solo la pagina va sotto la chiave './': un download (.zip, .md) resta il suo file
   const nav = r.mode === 'navigate' && /\/(index\.html)?$/.test(new URL(r.url).pathname);
   const chiave = nav ? './' : r;

@@ -138,6 +138,8 @@ footer a{text-underline-offset:3px}
 .p-corpo ul{padding-left:20px}
 .p-corpo li{margin:4px 0}
 .p-nota{font-size:13px;color:var(--tenue);line-height:1.45}
+.p-stato{font-weight:600;color:var(--inchiostro)}
+.p-stato[hidden]{display:none}
 .p-corpo .p-nota{margin-top:10px}
 .p-azioni{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 14px;border-top:1px solid var(--bordo)}
 .p-azioni .p-nota{flex:1 1 100%;text-align:center}
@@ -236,7 +238,8 @@ footer a{text-underline-offset:3px}
      Dentro: <ul class="griglia"> con le app e, se ci sono, <ul class="elenco"> con le skill. Una categoria vuota non si scrive.
      App: copia un blocco <li> nella griglia della categoria giusta; data-id (nome breve, solo lettere minuscole), indirizzo,
      icona (PNG 192 x 192 nella radice, oppure SVG), nome e, nel <template class="info">, descrizione e punti di "Come funziona".
-     App da scaricare (un file nella radice, per esempio un APK): href = il file, più download e data-sotto (data-sotto-en) con la riga sotto il nome.
+     App da scaricare (un file nella radice, per esempio un APK): href = il file, più download e data-sotto (data-sotto-en) con la riga sotto il nome;
+     data-versione = un file .json con {"versione": "0.3.2"}, da cui la pagina legge il numero di versione.
      Skill: copia un blocco <li> nell'elenco; data-skill = un solo file .skill (zip con nome/SKILL.md e i file collegati):
      la pagina legge SKILL.md da dentro il file, e lo stesso file si scarica. Per una skill di un solo testo va bene anche data-md = file .md. -->
 <section class="sezione categoria">
@@ -327,9 +330,8 @@ footer a{text-underline-offset:3px}
     <li><a class="voce app" data-id="lare" href="https://lare.nautargo.com/" aria-controls="pannello" aria-expanded="false">
       <span class="ico"><svg viewBox="4 4 64 64" aria-hidden="true" fill="none">
         <rect x="4" y="4" width="64" height="64" fill="#1F3B52"/>
-        <path d="M17 54H55" stroke="#919FA9" stroke-width="4" stroke-linecap="round"/>
-        <path d="M23 54V34L36 21l13 13V54" stroke="#EEF2F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="36" cy="42" r="6" fill="#E8A867"/>
+        <path d="M31 54V44a5 5 0 0 1 10 0v10z" fill="#E8A867"/>
+        <path d="M22 54V32L36 18l14 14V54z" stroke="#EEF2F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg></span>
       <span class="nm">lare</span></a>
       <template class="info">
@@ -544,7 +546,7 @@ footer a{text-underline-offset:3px}
       </template>
     </li>
 
-    <li><a class="voce app" data-id="giano" href="giano.apk" download data-sotto="solo Android, versione 0.3.2" data-sotto-en="Android only, version 0.3.2" aria-controls="pannello" aria-expanded="false">
+    <li><a class="voce app" data-id="giano" href="giano.apk" download data-sotto="solo Android" data-sotto-en="Android only" data-versione="giano.json" aria-controls="pannello" aria-expanded="false">
       <span class="ico"><svg viewBox="14 14 80 80" aria-hidden="true">
         <rect x="14" y="14" width="80" height="80" fill="#0E1D2A"/>
         <g transform="translate(22 22)" fill-rule="evenodd">

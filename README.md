@@ -12,7 +12,7 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 4. `manifest.webmanifest`: nome, icona e scorciatoie per installarla.
 5. `sw.js`: la tiene sul telefono, così si apre anche senza rete, e avvisa quando ha scaricato una versione nuova.
 6. `board-180.png`, `board-192.png`, `board-512.png`, `board-maskable-512.png`: icona di [board]. `sero.png`, `sestante.png`, `folio.png`, `lare.png`, `teca.png`: icone delle app per la pressione lunga. `nembo.png`, `kit.png`, `plico.png`, `hora.png`, `iris.png`, `zeno.png`, `meridian.png`, `romana.png`, `nodo.png`: icone delle app nella pagina, prese dai loro repository.
-7. `giano.apk`: l'app giano per Android, versione 0.3.2, da scaricare e installare.
+7. `giano.apk` e `giano.json`: l'app giano per Android, da scaricare e installare, e il suo numero di versione. Li riscrive da solo il repository di giano a ogni versione nuova: non si toccano a mano.
 8. `CNAME`: l'indirizzo board.nautargo.com.
 9. `.nojekyll`: file vuoto che impedisce a GitHub di trasformare i `.md` in pagine. Senza, le skill non si aprono.
 
@@ -28,8 +28,9 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 8. **Nuova versione**: quando [board] ha scaricato una versione diversa di `index.html`, `board.js` o del manifest, sotto la barra compare "Aggiornata. Tocca per ricaricare". Non ricarica da sola; se la chiudi, torna alla novità successiva. Al primo avvio non compare mai.
 9. **Android con Chrome**: se l'app è installata si apre l'app, se no il sito nel browser.
 10. **iPhone**: si apre la versione nel browser; il riquadro lo ricorda.
-11. **App da scaricare**: giano non ha un indirizzo, è un file APK solo per Android. Il tocco apre sempre i dettagli, anche con l'interruttore su Apri; il tasto dice "Scarica giano" e sotto il nome compaiono "solo Android" e la versione. Il file si prende sempre dalla rete, mai dalla copia salvata.
-12. **Lingua**: italiano se il telefono è in italiano, altrimenti inglese (testi nei `data-en`).
+11. **App da scaricare**: giano non ha un indirizzo, è un file APK solo per Android. Il tocco apre sempre i dettagli, anche con l'interruttore su Apri; il tasto dice "Scarica giano" e sotto il nome compaiono "solo Android" e la versione, letta da `giano.json`. File e versione si prendono sempre dalla rete, mai dalla copia salvata: senza rete la versione non compare.
+12. **Riquadro già aperto**: `board.nautargo.com/?dettagli=giano` apre [board] con il riquadro di giano. È l'indirizzo che giano apre con "Cerca una versione nuova", aggiungendo `&installata=0.3.2`: il riquadro dice allora se quella è l'ultima versione o se qui ce n'è una più nuova. Vale per ogni app: `?dettagli=` più il suo `data-id`.
+13. **Lingua**: italiano se il telefono è in italiano, altrimenti inglese (testi nei `data-en`).
 
 ## Aggiungere un'app
 
@@ -37,7 +38,7 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 2. Se la categoria non c'è ancora: copia un blocco `<section class="sezione categoria">...</section>` intero dove vuoi che compaia, cambia il titolo nell'`<h2>` e il testo inglese in `data-en`, e lascia dentro solo la nuova app. Una categoria senza app non si scrive.
 3. Cambia `data-id` (nome breve, solo lettere minuscole), indirizzo (`href`), icona e nome. L'icona può essere un SVG scritto nel blocco o un PNG 192 × 192 nella radice (`<img src="nome.png">`), a tutto quadrato: gli angoli li arrotonda la pagina.
 4. Nel `<template class="info">` scrivi descrizione e punti di "Come funziona", con il testo inglese in `data-en`.
-5. Se l'app è un file da scaricare: metti il file nella radice, scrivi il suo nome in `href`, aggiungi `download` e, in `data-sotto` e `data-sotto-en`, la riga che compare sotto il nome (per esempio "solo Android, versione 0.3.2"). Per aggiornare giano: sostituisci `giano.apk` e cambia la versione in `data-sotto`, `data-sotto-en` e qui sopra.
+5. Se l'app è un file da scaricare: metti il file nella radice, scrivi il suo nome in `href`, aggiungi `download` e, in `data-sotto` e `data-sotto-en`, la riga che compare sotto il nome (per esempio "solo Android"). Se accanto al file c'è un `.json` con `{"versione": "0.3.2"}`, scrivi il suo nome in `data-versione`: la pagina aggiunge il numero alla riga.
 6. Se la vuoi anche nella pressione lunga sull'icona di [board]: una riga in `shortcuts` nel manifest, con `/?apri=nome` e un'icona PNG 192 × 192 nella radice. Chrome per Android ne mostra al massimo tre.
 
 ## Aggiungere una skill
@@ -49,6 +50,12 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 5. `data-esempio` aggiunge l'etichetta "esempio" a una skill di prova.
 
 Dopo ogni modifica carica su GitHub i file cambiati. Chi ha [board] aperta vede l'avviso "Aggiornata. Tocca per ricaricare"; altrimenti la trova aggiornata dall'apertura successiva. Perché compaia l'avviso non serve cambiare il nome della cache in `sw.js` (`board-8`): basta che cambi uno dei tre file.
+
+## giano si aggiorna da solo
+
+1. Nel repository di giano, un'etichetta `v...` costruisce l'APK firmato, crea la Release e copia qui `giano.apk` e `giano.json`, con un commit su `main`.
+2. Per scrivere qui usa il segreto `BOARD_TOKEN` del repository di giano: un token di GitHub limitato a questo repository, con permesso Contents in lettura e scrittura. Se scade, la copia si ferma finché non lo rinnovi; la Release di giano si crea lo stesso.
+3. Dentro giano, "Cerca una versione nuova" apre `board.nautargo.com/?dettagli=giano&installata=` seguito dalla versione installata.
 
 ## Pubblicazione (una volta sola)
 

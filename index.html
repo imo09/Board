@@ -138,6 +138,8 @@ footer a{text-underline-offset:3px}
 .p-corpo ul{padding-left:20px}
 .p-corpo li{margin:4px 0}
 .p-nota{font-size:13px;color:var(--tenue);line-height:1.45}
+.p-stato{font-weight:600;color:var(--inchiostro)}
+.p-stato[hidden]{display:none}
 .p-corpo .p-nota{margin-top:10px}
 .p-azioni{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 14px;border-top:1px solid var(--bordo)}
 .p-azioni .p-nota{flex:1 1 100%;text-align:center}
@@ -236,6 +238,8 @@ footer a{text-underline-offset:3px}
      Dentro: <ul class="griglia"> con le app e, se ci sono, <ul class="elenco"> con le skill. Una categoria vuota non si scrive.
      App: copia un blocco <li> nella griglia della categoria giusta; data-id (nome breve, solo lettere minuscole), indirizzo,
      icona (PNG 192 x 192 nella radice, oppure SVG), nome e, nel <template class="info">, descrizione e punti di "Come funziona".
+     App da scaricare (un file nella radice, per esempio un APK): href = il file, più download e data-sotto (data-sotto-en) con la riga sotto il nome;
+     data-versione = un file .json con {"versione": "0.3.2"}, da cui la pagina legge il numero di versione.
      Skill: copia un blocco <li> nell'elenco; data-skill = un solo file .skill (zip con nome/SKILL.md e i file collegati):
      la pagina legge SKILL.md da dentro il file, e lo stesso file si scarica. Per una skill di un solo testo va bene anche data-md = file .md. -->
 <section class="sezione categoria">
@@ -326,9 +330,8 @@ footer a{text-underline-offset:3px}
     <li><a class="voce app" data-id="lare" href="https://lare.nautargo.com/" aria-controls="pannello" aria-expanded="false">
       <span class="ico"><svg viewBox="4 4 64 64" aria-hidden="true" fill="none">
         <rect x="4" y="4" width="64" height="64" fill="#1F3B52"/>
-        <path d="M17 54H55" stroke="#919FA9" stroke-width="4" stroke-linecap="round"/>
-        <path d="M24 54V36a12 12 0 0 1 24 0V54" stroke="#EEF2F1" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="36" cy="39.94" r="6.5" fill="#E8A867"/>
+        <path d="M31 54V44a5 5 0 0 1 10 0v10z" fill="#E8A867"/>
+        <path d="M22 54V32L36 18l14 14V54z" stroke="#EEF2F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg></span>
       <span class="nm">lare</span></a>
       <template class="info">
@@ -337,6 +340,19 @@ footer a{text-underline-offset:3px}
           <li data-en="Enter price and down payment: lare works out the mortgage.">Inserisci prezzo e anticipo: lare calcola il mutuo.</li>
           <li data-en="It adds the one-off costs, such as taxes and notary, and the furniture, with basic or premium templates.">Somma le spese una tantum, come tasse e notaio, e gli arredi, con modelli essenziale o premium.</li>
           <li data-en="It also shows the costs of every month.">Mostra anche le spese di ogni mese.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="romana" href="https://romana.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="romana.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">romana</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="Split a group's expenses and get even, with no account: among friends, for a shared kitty, for flat expenses and on trips.">Dividi le spese di un gruppo e torna in pari, senza account: tra amici, per la cassa comune, per le spese dell'appartamento e in viaggio.</p>
+        <ul>
+          <li data-en="Open a tab, add the people and note who pays what: romana tells who owes how much to whom, with few payments.">Apri un conto, aggiungi le persone e segna chi paga cosa: romana dice chi deve quanto a chi, con pochi pagamenti.</li>
+          <li data-en="It also works with a shared kitty; recurring expenses, such as rent and bills, come in on their own.">Funziona anche con una cassa comune; le spese che tornano, come affitto e bollette, entrano da sole.</li>
+          <li data-en="Share the tab with a link or a QR code: the others open it on their phone, with no sign-up.">Condividi il conto con un link o un codice QR: gli altri lo aprono dal loro telefono, senza registrarsi.</li>
         </ul>
       </template>
     </li>
@@ -360,13 +376,10 @@ footer a{text-underline-offset:3px}
   <ul class="griglia">
 
     <li><a class="voce app" data-id="folio" href="https://folio.nautargo.com/" aria-controls="pannello" aria-expanded="false">
-      <span class="ico"><svg viewBox="4 4 64 64" aria-hidden="true">
-        <rect x="4" y="4" width="64" height="64" fill="#2A2621"/>
-        <g fill="none" stroke="#F6F0E3" stroke-linecap="round" stroke-linejoin="round">
-          <path stroke-width="5.5" d="M33.06 52V31a7.5 7.5 0 0 1 7.5-7.5h2.2"/>
-          <path stroke-width="4.75" d="M33.06 34.6h5.8"/>
-        </g>
-        <circle cx="42.8" cy="51.9" r="2.7" fill="#8F5F22"/>
+      <span class="ico"><svg viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" fill="#26211B"/>
+        <path d="M213 382V202a72 72 0 0 1 72-72h14M213 244h64" fill="none" stroke="#F6F0E3" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="319" cy="378" r="30" fill="#E8A867"/>
       </svg></span>
       <span class="nm">folio</span></a>
       <template class="info">
@@ -396,11 +409,24 @@ footer a{text-underline-offset:3px}
       <span class="ico"><img src="plico.png" alt="" width="192" height="192" draggable="false"></span>
       <span class="nm">plico</span></a>
       <template class="info">
-        <p class="p-desc" data-en="Read PDFs and write on them by hand.">Leggi i PDF e scrivici sopra a mano.</p>
+        <p class="p-desc" data-en="Read PDFs, books and comics and write on them by hand.">Leggi PDF, libri e fumetti e scrivici sopra a mano.</p>
         <ul>
           <li data-en="PDFs reach your library, also through Share from other apps.">I PDF entrano in libreria anche con Condividi, dalle altre app.</li>
           <li data-en="Pen and highlighter by hand, also snapped to the text.">Penna ed evidenziatore a mano, anche agganciato al testo.</li>
           <li data-en="Notes are saved in the PDF itself, on your device.">Le note si salvano nel PDF stesso, sul tuo dispositivo.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="nodo" href="https://nodo.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="nodo.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">nodo</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="It sorts serious news on its own, into a tree of events.">Mette in ordine da solo le notizie serie, in un albero degli eventi.</p>
+        <ul>
+          <li data-en="It reads public broadcasters and news agencies and groups the news on the same fact: headlines are always a source's real ones.">Legge servizi pubblici e agenzie di stampa e raggruppa le notizie sullo stesso fatto: i titoli sono sempre quelli veri di una fonte.</li>
+          <li data-en="Follow the branches you care about and keep events, threads and stories close with the star.">Segui i rami che ti interessano e tieni vicino con la stella vicende, filoni e storie.</li>
+          <li data-en="Rewind shows how the tree grew over time; what you read and your corrections stay on your device.">Riavvolgi mostra come è cresciuto l'albero nel tempo; letti e correzioni restano sul tuo dispositivo.</li>
         </ul>
       </template>
     </li>
@@ -478,9 +504,84 @@ footer a{text-underline-offset:3px}
   </ul>
 </section>
 
+<section class="sezione categoria">
+  <h2 class="sez-titolo" data-en="Workshop">Laboratorio</h2>
+  <ul class="griglia">
+
+    <li><a class="voce app" data-id="game" href="https://game.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><svg viewBox="4 4 64 64" aria-hidden="true" fill="none">
+        <rect x="4" y="4" width="64" height="64" fill="#2B3036"/>
+        <rect x="18" y="18" width="36" height="36" rx="9" stroke="#ECE1D1" stroke-width="4"/>
+        <circle cx="27.5" cy="27.5" r="3.2" fill="#ECE1D1"/><circle cx="44.5" cy="27.5" r="3.2" fill="#ECE1D1"/>
+        <circle cx="27.5" cy="44.5" r="3.2" fill="#ECE1D1"/><circle cx="44.5" cy="44.5" r="3.2" fill="#ECE1D1"/>
+        <circle cx="36" cy="36" r="3.6" fill="#DD7A3B"/>
+      </svg></span>
+      <span class="nm">game</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="Party and board games in the making, each with its own sheet.">Giochi di società in fase di ideazione, ognuno con la sua scheda.</p>
+        <ul>
+          <li data-en="Three draft games: Malocchio, Ci sta and Viaggi pazzi. Ci sta and Viaggi pazzi are for adults (18+).">Tre giochi in bozza: Malocchio, Ci sta e Viaggi pazzi. Ci sta e Viaggi pazzi sono per adulti (18+).</li>
+          <li data-en="Each sheet shows the rules in tiles, with sample plays.">Ogni scheda mostra il regolamento a riquadri, con esempi di partita.</li>
+          <li data-en="Each game is simulated and tuned with the Monte Carlo method.">Ogni gioco viene simulato e tarato con il metodo Monte Carlo.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="fabbrica" href="https://fabbrica.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><svg viewBox="4 4 64 64" aria-hidden="true" fill="none">
+        <rect x="4" y="4" width="64" height="64" fill="#0E1D2A"/>
+        <g transform="rotate(-40 36 36)">
+          <rect x="33.2" y="24" width="5.6" height="34" rx="2.8" fill="#E8A867"/>
+          <path d="M23 15h15v13H23a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 23 15zM38 17.5h6l8.5 4-8.5 4h-6z" fill="#E9EDEC" stroke="#E9EDEC" stroke-width="1.5" stroke-linejoin="round"/>
+        </g>
+      </svg></span>
+      <span class="nm">fabbrica</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="The system nautargo apps are born from.">Il sistema con cui nascono le app nautargo.</p>
+        <ul>
+          <li data-en="Guidelines in five layers: Principles, Rules, Good practices, Free scope and Repertoire.">Linee guida in cinque strati: Principi, Regole, Buone prassi, Ambito libero e Repertorio.</li>
+          <li data-en="The shell is the empty app every new app starts from, with the common kit.">Il guscio è l'app vuota da cui parte ogni app nuova, con la dotazione comune.</li>
+          <li data-en="The page shows guidelines, Repertoire and samples in collapsible sections, with search and filters.">La pagina mostra linee guida, Repertorio e campioni in sezioni chiudibili, con ricerca e filtri.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="giano" href="giano.apk" download data-sotto="solo Android" data-sotto-en="Android only" data-versione="giano.json" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><svg viewBox="14 14 80 80" aria-hidden="true">
+        <rect x="14" y="14" width="80" height="80" fill="#0E1D2A"/>
+        <g transform="translate(22 22)" fill-rule="evenodd">
+          <path fill="#E9EDEC" d="M28,10A22,22 0 0 0 28,54ZM17,28a4,4 0 1 0 0.01,0Z"/>
+          <path fill="#E8A867" d="M36,10A22,22 0 0 1 36,54ZM47,28a4,4 0 1 0 0.01,0Z"/>
+        </g>
+      </svg></span>
+      <span class="nm">giano</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="Your phone as an automatic dashcam: it starts and stops recording on its own. Android only.">Il telefono come dashcam automatica: registra da solo e si ferma da solo. Solo per Android.</p>
+        <ul>
+          <li data-en="With the car's Bluetooth and the charging cable connected, it starts and stops recording on its own.">Con il Bluetooth dell'auto e il cavo di ricarica collegati registra da solo e si ferma da solo.</li>
+          <li data-en="Everything stays on the phone: no account, no server. The network is only used to look for a new version.">Tutto resta sul telefono: nessun account, nessun server. La rete serve solo a cercare una versione nuova.</li>
+          <li data-en="It needs Android 14 or later. Download the file, tap it and allow the install: Play Protect warns because the app does not come from the store.">Serve Android 14 o successivo. Scarica il file, toccalo e consenti l'installazione: Play Protect avvisa perché l'app non viene dallo store.</li>
+        </ul>
+      </template>
+    </li>
+
+  </ul>
+  <ul class="elenco">
+
+    <li><button class="voce skill" type="button" data-id="scheda-gioco" data-skill="scheda-gioco.skill" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/><path d="M9.5 12.5h5M9.5 16h5" style="stroke:var(--accento)"/></svg></span>
+      <span class="testo">
+        <span class="riga"><span class="nm">scheda-gioco</span></span>
+        <span class="sintesi" data-en="Creates or updates the tile-based HTML sheet of a board game in the making: visual rules, sample plays and a Monte Carlo simulation.">Crea o aggiorna la scheda HTML a riquadri di un gioco da tavolo in ideazione: regolamento visivo, esempi di partita e simulazione Monte Carlo.</span>
+      </span>
+    </button></li>
+
+  </ul>
+</section>
+
 </main>
 
-<footer>[board] 1.6 - <a href="https://nautargo.com/">nautargo.com</a></footer>
+<footer>[board] 1.7 - <a href="https://nautargo.com/">nautargo.com</a></footer>
 
 </div>
 

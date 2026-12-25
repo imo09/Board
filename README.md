@@ -53,6 +53,7 @@ Dopo ogni modifica carica su GitHub i file cambiati. Chi ha [board] aperta vede 
 
 ## giano si aggiorna da solo
 
+0. L'etichetta si mette a mano su github.com/imo09/giano: "Releases", "Draft a new release", etichetta nuova su `main`, "Publish release". È l'unico passo non automatico.
 1. Nel repository di giano, un'etichetta `v...` costruisce l'APK firmato, crea la Release e copia qui `giano.apk` e `giano.json`, con un commit su `main`.
 2. Per scrivere qui usa il segreto `BOARD_TOKEN` del repository di giano: un token di GitHub limitato a questo repository, con permesso Contents in lettura e scrittura. Se scade, la copia si ferma finché non lo rinnovi; la Release di giano si crea lo stesso.
 3. Dentro giano, "Cerca una versione nuova" apre `board.nautargo.com/?dettagli=giano&installata=` seguito dalla versione installata.

@@ -1,4 +1,4 @@
-/* [board] 1.8 - come si comporta la pagina.
+/* [board] 1.8.1 - come si comporta la pagina.
    I contenuti (app, skill, descrizioni) stanno in index.html: per aggiungerne non serve toccare questo file. */
 (function () {
   'use strict';

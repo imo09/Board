@@ -1,6 +1,6 @@
 # [board] - tutte le app e le skill nautargo in un posto solo
 
-Versione 1.8. Indirizzo: board.nautargo.com. Sul telefono si installa come "[board]".
+Versione 1.8.1. Indirizzo: board.nautargo.com. Sul telefono si installa come "[board]".
 
 ## File
 
@@ -11,7 +11,7 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 3. Skill: un solo file `.skill` per skill (`itinerario-integrato.skill`, `lente.skill`, `schemi-studio-da-scansioni.skill`, `scheda-gioco.skill`). È uno zip nel formato delle skill di Claude: una cartella con `SKILL.md` e i file collegati (il kit dell'itinerario; scheda CCNL e festività di lente). La pagina legge `SKILL.md` da dentro il file; lo stesso file si scarica e si carica su Claude.
 4. `manifest.webmanifest`: nome, icona e scorciatoie per installarla.
 5. `sw.js`: la tiene sul telefono, così si apre anche senza rete, e avvisa quando ha scaricato una versione nuova.
-6. `board-180.png`, `board-192.png`, `board-512.png`, `board-maskable-512.png`: icona di [board]. `sero.png`, `sestante.png`, `folio.png`, `lare.png`, `teca.png`: icone delle app per la pressione lunga. `nembo.png`, `kit.png`, `plico.png`, `hora.png`, `iris.png`, `zeno.png`, `meridian.png`, `romana.png`, `nodo.png`, `wine.png`, `bis.png`, `eng.png`: icone delle app nella pagina, prese dai loro repository. `eng.png` è il marchio provvisorio dell'app: quando eng avrà la sua icona basta sostituire il file.
+6. `board-180.png`, `board-192.png`, `board-512.png`, `board-maskable-512.png`: icona di [board]. `sero.png`, `sestante.png`, `folio.png`, `lare.png`, `teca.png`: icone delle app per la pressione lunga. `nembo.png`, `kit.png`, `plico.png`, `hora.png`, `iris.png`, `zeno.png`, `meridian.png`, `romana.png`, `nodo.png`, `wine.png`, `bis.png`, `eng.png`: icone delle app nella pagina, prese dai loro repository.
 7. `giano.apk` e `giano.json`: l'app giano per Android, da scaricare e installare, e il suo numero di versione. Li riscrive da solo il repository di giano a ogni versione nuova: non si toccano a mano.
 8. `CNAME`: l'indirizzo board.nautargo.com.
 9. `tema.js`: applica il tema (automatico, chiaro o scuro) prima che la pagina si disegni. Se cambi `--carta` in `index.html`, cambia anche i due colori in cima a questo file.
@@ -19,7 +19,7 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 
 ## Come si usa
 
-1. **Categorie**: app e skill stanno in sezioni, una per categoria, nell'ordine scritto in `index.html`: Partire preparati (sero, nembo, kit; skill itinerario-integrato), Soldi e casa (sestante, lare, romana; skill lente), Note e letture (folio, teca, plico, nodo; skill schemi-studio-da-scansioni), Studio e benessere (wine, eng, bis), Produttività (hora, iris, zeno, meridian), Laboratorio (game, fabbrica, giano; skill scheda-gioco): ciò che è in costruzione o serve a costruire. Ogni categoria sta in un riquadro tenue con angoli stondati: prima le icone delle app, poi le skill.
+1. **Categorie**: app e skill stanno in sezioni, una per categoria, nell'ordine scritto in `index.html`: Partire preparati (sero, nembo, kit; skill itinerario-integrato), Soldi e casa (sestante, lare, romana; skill lente), Note e letture (folio, teca, plico, nodo), Studio e benessere (wine, eng, bis; skill schemi-studio-da-scansioni), Produttività (hora, iris, zeno, meridian), Laboratorio (game, fabbrica, giano; skill scheda-gioco): ciò che è in costruzione o serve a costruire. Ogni categoria sta in un riquadro tenue con angoli stondati: prima le icone delle app, poi le skill.
 2. **Telefono, tablet, computer**: sul telefono una colonna; da 760 px di larghezza le categorie si affiancano in due colonne, da 1180 px in tre, da 1600 px in quattro. Il riquadro dei dettagli compare sopra la pagina, che dietro resta ferma: niente si sposta quando si apre o si chiude.
 3. **Interruttore "Al tocco"**: due posizioni, Dettagli (predefinita) e Apri. Resta ricordato sul dispositivo; chi aveva acceso il vecchio "Apri al primo tocco" si ritrova su Apri. Si usa anche da tastiera con la barra spaziatrice. Vale per le app: le skill aprono sempre i dettagli.
 4. **Al tocco: Dettagli**: un tocco su un'app apre il riquadro con categoria, indirizzo, descrizione e "Come funziona". Secondo tocco sulla stessa icona, oppure tasto Apri: si apre l'app.

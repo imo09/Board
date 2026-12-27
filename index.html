@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>[board]</title>
 <meta name="description" content="Tutte le app e le skill nautargo in un posto solo.">
-<meta name="theme-color" content="#F4ECE0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171C22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4ECE0">
+<script src="tema.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="board-180.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22carta%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FBF7F1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EEE2CF%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22tramonto%22%20cx%3D%22.5%22%20cy%3D%221.02%22%20r%3D%22.62%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23DD7A3B%22%20stop-opacity%3D%22.26%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23DD7A3B%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23carta%29%22%2F%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23tramonto%29%22%2F%3E%3Cg%20transform%3D%22translate%28136.19%2061.36%29%20scale%281.06502%29%20translate%28-300%20-85%29%22%3E%3Cpath%20d%3D%22M475.937%2098.7457L452.965%20215.21L351.835%20240.434Z%22%20fill%3D%22%232B3840%22%2F%3E%3Cpath%20d%3D%22M452.945%20215.214L351.845%20240.423L408.472%20267.511Z%22%20fill%3D%22%23263039%22%2F%3E%3Cpath%20d%3D%22M351.84%20240.421L407.127%20266.797L335.389%20347.492Z%22%20fill%3D%22%232F3A40%22%2F%3E%3Cpath%20d%3D%22M438.972%20261.011L452.957%20215.21L491.352%20298.816Z%22%20fill%3D%22%232D3A42%22%2F%3E%3Cpath%20d%3D%22M335.397%20347.455L377.479%20344.597L459.711%20301.475L438.972%20261.011Z%22%20fill%3D%22%23242F37%22%2F%3E%3Cpath%20d%3D%22M335.386%20347.489L438.972%20261.011L452.961%20215.198Z%22%20fill%3D%22%233F484F%22%2F%3E%3Cpath%20d%3D%22M459.695%20301.468L491.357%20298.844L438.98%20261.015Z%22%20fill%3D%22%233F484E%22%2F%3E%3Cpath%20d%3D%22M311.404%20363.14L392.687%20408.599L381.125%20357.818Z%22%20fill%3D%22%23CB763F%22%2F%3E%3Cpath%20d%3D%22M392.678%20408.589L418.308%20408.507L503.519%20311.874L463.239%20314.994L381.119%20357.813Z%22%20fill%3D%22%23D07C49%22%2F%3E%3Cpath%20d%3D%22M507.958%20359.386L503.521%20311.871L418.301%20408.507Z%22%20fill%3D%22%23C06A37%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
@@ -19,14 +19,14 @@
   --bordo:rgba(43,48,54,.11); --bordo-forte:rgba(43,48,54,.24); --accento:#C96A2F; --riquadro:#EEE4D5;
   --ombra:0 1px 2px rgba(43,48,54,.10),0 6px 18px rgba(43,48,54,.10);
   --marchio:"Poppins nautargo",system-ui,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  color-scheme:light dark;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root{--carta:#171C22; --foglio:#1F252C; --inchiostro:#F4EFE8; --su-inchiostro:#171C22; --tenue:#9AA3AF;
-    --bordo:rgba(255,255,255,.09); --bordo-forte:rgba(255,255,255,.22); --accento:#E8A867; --riquadro:#1C2229;
-    --ombra:0 1px 2px rgba(0,0,0,.30),0 6px 18px rgba(0,0,0,.25)}
-  .vela{filter:brightness(2.1)}
-}
+/* tema scuro: data-tema lo mette tema.js, secondo la scelta nelle impostazioni o il dispositivo */
+:root[data-tema="scuro"]{--carta:#171C22; --foglio:#1F252C; --inchiostro:#F4EFE8; --su-inchiostro:#171C22; --tenue:#9AA3AF;
+  --bordo:rgba(255,255,255,.09); --bordo-forte:rgba(255,255,255,.22); --accento:#E8A867; --riquadro:#1C2229;
+  --ombra:0 1px 2px rgba(0,0,0,.30),0 6px 18px rgba(0,0,0,.25);
+  color-scheme:dark}
+:root[data-tema="scuro"] .vela{filter:brightness(2.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--carta);color:var(--inchiostro)}
 body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
@@ -38,13 +38,32 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 .colonna{width:100%;max-width:520px;margin:0 auto;flex:1;display:flex;flex-direction:column}
 
-/* barra: nautargo a sinistra, [board] al centro */
-header{display:grid;grid-template-columns:minmax(max-content,1fr) auto 1fr;column-gap:12px;align-items:center;height:44px}
+/* barra: nautargo a sinistra, [board] al centro, impostazioni a destra */
+header{position:relative;display:grid;grid-template-columns:minmax(max-content,1fr) auto 1fr;column-gap:12px;align-items:center;height:44px}
 .nautargo{display:flex;align-items:center;gap:10px}
 .nautargo svg{width:22px;height:34px;display:block;flex:none}
 .marchio{font-family:var(--marchio);font-weight:600;font-size:23px;letter-spacing:-.01em;line-height:1}
 .titolo{font-family:var(--marchio);font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .titolo svg{display:block;width:4.009em;height:1.121em}
+
+/* impostazioni: ingranaggio e piccolo riquadro sotto la barra */
+.ingranaggio{justify-self:end;width:44px;height:44px;margin-right:-11px;padding:0;border:0;border-radius:50%;background:none;color:var(--tenue);cursor:pointer;
+  display:grid;place-items:center}
+.ingranaggio svg{width:22px;height:22px;display:block}
+.ingranaggio[aria-expanded="true"]{color:var(--inchiostro)}
+.ingranaggio:focus-visible{outline:2px solid var(--accento);outline-offset:-2px}
+.impostazioni{position:absolute;z-index:5;top:calc(100% + 6px);right:0;padding:14px;border-radius:16px;background:var(--foglio);
+  box-shadow:0 0 0 1px var(--bordo),0 12px 32px rgba(0,0,0,.18)}
+.impostazioni[hidden]{display:none}
+.impostazioni fieldset{border:0;min-width:0}
+.impostazioni legend{margin-bottom:10px;font-family:var(--marchio);font-weight:600;font-size:15px;line-height:1;color:var(--tenue)}
+.temi{display:flex;padding:2px;border-radius:99px;background:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
+.temi label{position:relative;cursor:pointer}
+.temi input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.temi span{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;font-family:var(--marchio);font-weight:600;font-size:13px;
+  color:var(--tenue);white-space:nowrap}
+.temi input:checked+span{background:var(--foglio);color:var(--inchiostro);box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 1px var(--bordo)}
+.temi input:focus-visible+span{box-shadow:0 0 0 2px var(--accento)}
 
 /* sezioni */
 .sezione{margin-top:26px}
@@ -213,6 +232,17 @@ footer a{text-underline-offset:3px}
   </div>
   <!-- [board] disegnato con le forme del font: spazi identici ai due lati a ogni densità di schermo -->
   <h1 class="titolo"><svg role="img" aria-label="[board]" viewBox="0 -924 4009 1121"><path d="M386 -924V-810H267V81H386V197H135V-924ZM3874 197H3623V81H3742V-810H3623V-924H3874Z" fill="var(--accento)"/><path d="M879 -563Q950 -563 1007.5 -528Q1065 -493 1098.5 -428.5Q1132 -364 1132 -279Q1132 -194 1098.5 -128.5Q1065 -63 1007.5 -27Q950 9 879 9Q817 9 770.5 -15.5Q724 -40 696 -79V0H556V-740H696V-473Q723 -513 770.5 -538Q818 -563 879 -563ZM842 -440Q804 -440 770.5 -420.5Q737 -401 716.5 -364Q696 -327 696 -277Q696 -227 716.5 -190Q737 -153 770.5 -133.5Q804 -114 842 -114Q881 -114 914.5 -134Q948 -154 968.5 -191Q989 -228 989 -279Q989 -329 968.5 -365.5Q948 -402 914.5 -421Q881 -440 842 -440ZM1189 -277Q1189 -362 1226.5 -427Q1264 -492 1329 -527.5Q1394 -563 1474 -563Q1554 -563 1619 -527.5Q1684 -492 1721.5 -427Q1759 -362 1759 -277Q1759 -192 1720.5 -127Q1682 -62 1616.5 -26.5Q1551 9 1470 9Q1390 9 1326 -26.5Q1262 -62 1225.5 -127Q1189 -192 1189 -277ZM1615 -277Q1615 -356 1573.5 -398.5Q1532 -441 1472 -441Q1412 -441 1371.5 -398.5Q1331 -356 1331 -277Q1331 -198 1370.5 -155.5Q1410 -113 1470 -113Q1508 -113 1541.5 -131.5Q1575 -150 1595 -187Q1615 -224 1615 -277ZM2069 -563Q2131 -563 2177.5 -538Q2224 -513 2252 -475V-554H2393V0H2252V-81Q2225 -42 2177.5 -16.5Q2130 9 2068 9Q1998 9 1940.5 -27Q1883 -63 1849.5 -128.5Q1816 -194 1816 -279Q1816 -363 1849.5 -428Q1883 -493 1940.5 -528Q1998 -563 2069 -563ZM2105 -440Q2066 -440 2033 -421Q2000 -402 1979.5 -365.5Q1959 -329 1959 -279Q1959 -229 1979.5 -191.5Q2000 -154 2033.5 -134Q2067 -114 2105 -114Q2144 -114 2178 -133.5Q2212 -153 2232 -189.5Q2252 -226 2252 -277Q2252 -328 2232 -364.5Q2212 -401 2178 -420.5Q2144 -440 2105 -440ZM2830 -562V-415H2793Q2727 -415 2693.5 -384Q2660 -353 2660 -276V0H2520V-554H2660V-468Q2687 -512 2730.5 -537Q2774 -562 2830 -562ZM3132 -563Q3186 -563 3235 -539.5Q3284 -516 3313 -477V-740H3455V0H3313V-82Q3287 -41 3240 -16Q3193 9 3131 9Q3061 9 3003 -27Q2945 -63 2911.5 -128.5Q2878 -194 2878 -279Q2878 -363 2911.5 -428Q2945 -493 3003 -528Q3061 -563 3132 -563ZM3167 -440Q3128 -440 3095 -421Q3062 -402 3041.5 -365.5Q3021 -329 3021 -279Q3021 -229 3041.5 -191.5Q3062 -154 3095.5 -134Q3129 -114 3167 -114Q3206 -114 3240 -133.5Q3274 -153 3294 -189.5Q3314 -226 3314 -277Q3314 -328 3294 -364.5Q3274 -401 3240 -420.5Q3206 -440 3167 -440Z" fill="currentColor"/></svg></h1>
+  <button class="ingranaggio" id="ingranaggio" type="button" aria-label="Impostazioni" aria-expanded="false" aria-controls="impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M10.34 5.20L10.50 2.72L13.50 2.72L13.66 5.20L15.63 6.02L17.50 4.38L19.62 6.50L17.98 8.37L18.80 10.34L21.28 10.50L21.28 13.50L18.80 13.66L17.98 15.63L19.62 17.50L17.50 19.62L15.63 17.98L13.66 18.80L13.50 21.28L10.50 21.28L10.34 18.80L8.37 17.98L6.50 19.62L4.38 17.50L6.02 15.63L5.20 13.66L2.72 13.50L2.72 10.50L5.20 10.34L6.02 8.37L4.38 6.50L6.50 4.38L8.37 6.02Z"/></svg></button>
+  <div class="impostazioni" id="impostazioni" hidden>
+    <fieldset>
+      <legend data-en="Theme">Tema</legend>
+      <div class="temi">
+        <label><input type="radio" name="tema" value="auto"><span data-en="Automatic">Automatico</span></label>
+        <label><input type="radio" name="tema" value="chiaro"><span data-en="Light">Chiaro</span></label>
+        <label><input type="radio" name="tema" value="scuro"><span data-en="Dark">Scuro</span></label>
+      </div>
+    </fieldset>
+  </div>
 </header>
 
 <div class="avviso" id="avviso" role="status" hidden>
@@ -446,6 +476,52 @@ footer a{text-underline-offset:3px}
 </section>
 
 <section class="sezione categoria">
+  <h2 class="sez-titolo" data-en="Study and wellbeing">Studio e benessere</h2>
+  <ul class="griglia">
+
+    <li><a class="voce app" data-id="wine" href="https://wine.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="wine.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">wine</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="The sommelier course, to read and to review.">Il corso da sommelier, da leggere e da ripassare.</p>
+        <ul>
+          <li data-en="Read full chapters or just the key points, with notes, bookmarks and a highlighter.">Leggi i capitoli per intero o solo i punti da ricordare, con note, segnalibri ed evidenziatore.</li>
+          <li data-en="Quizzes by chapter or at random: each answer links back to the text, and mistakes come back for review.">Quiz per capitolo o a caso: ogni risposta riporta al passaggio del testo, e gli errori tornano nel ripasso.</li>
+          <li data-en="Progress chapter by chapter and a tasting sheet to fill in.">Progressi capitolo per capitolo e una scheda di degustazione da compilare.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="eng" href="https://eng.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="eng.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">eng</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="English grammar, lesson by lesson.">La grammatica inglese, lezione per lezione.</p>
+        <ul>
+          <li data-en="The theory of 17 lessons, in short or in full, with colour-coded verbs and signal words.">La teoria di 17 lezioni, in breve o per intero, con verbi e parole segnale a colori.</li>
+          <li data-en="Vocabulary, British pronunciation and irregular verbs in one searchable list.">Vocaboli, pronuncia britannica e verbi irregolari in un solo elenco con ricerca.</li>
+          <li data-en="Exercises where you type the answer, with keys and mistakes to review.">Esercizi in cui scrivi la risposta, con le soluzioni e gli errori da rivedere.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="bis" href="https://bis.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="bis.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">bis</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="Food and gym in a single plan.">Alimentazione e palestra in un solo percorso.</p>
+        <ul>
+          <li data-en="Pick your typical week and log meals and weight: a meal as planned takes one tap.">Scegli la settimana tipo e segna pasti e peso: un pasto come previsto è un tocco.</li>
+          <li data-en="Guided gym sessions, with a card for each exercise.">Sedute di palestra guidate, con le schede degli esercizi.</li>
+          <li data-en="Every week it compares weigh-ins and log and, if needed, suggests a change: you decide.">Ogni settimana confronta pesate e registro e, se serve, propone cosa cambiare: decidi tu.</li>
+        </ul>
+      </template>
+    </li>
+
+  </ul>
+</section>
+
+<section class="sezione categoria">
   <h2 class="sez-titolo" data-en="Productivity">Produttività</h2>
   <ul class="griglia">
 
@@ -581,7 +657,7 @@ footer a{text-underline-offset:3px}
 
 </main>
 
-<footer>[board] 1.7 - <a href="https://nautargo.com/">nautargo.com</a></footer>
+<footer>[board] 1.8 - <a href="https://nautargo.com/">nautargo.com</a></footer>
 
 </div>
 

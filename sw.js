@@ -1,9 +1,9 @@
 // board: si apre subito dalla copia salvata e intanto scarica quella nuova.
-// Se index.html, board.js o il manifest scaricati sono diversi da quelli salvati, avvisa la pagina:
+// Se index.html, tema.js, board.js o il manifest scaricati sono diversi da quelli salvati, avvisa la pagina:
 // la novità si vede con un tocco, senza aspettare l'apertura successiva.
-const CACHE = 'board-8';
-const FILE = ['./', 'board.js', 'manifest.webmanifest', 'board-180.png', 'board-192.png', 'board-512.png'];
-const CONTROLLA = ['./', 'board.js', 'manifest.webmanifest'];
+const CACHE = 'board-9';
+const FILE = ['./', 'tema.js', 'board.js', 'manifest.webmanifest', 'board-180.png', 'board-192.png', 'board-512.png'];
+const CONTROLLA = ['./', 'tema.js', 'board.js', 'manifest.webmanifest'];
 const NOVITA = 'novita';   // segno salvato in cache: la copia salvata è più nuova della pagina aperta
 const indirizzo = f => new URL(f, location).href;
 

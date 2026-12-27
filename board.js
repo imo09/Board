@@ -1,4 +1,4 @@
-/* [board] 1.7 - come si comporta la pagina.
+/* [board] 1.8 - come si comporta la pagina.
    I contenuti (app, skill, descrizioni) stanno in index.html: per aggiungerne non serve toccare questo file. */
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
     nonCopiato: 'Copy failed', scarica: 'Download .', carico: 'Loading', errore: 'File not reachable: try again when online.',
     esempio: 'example', tipoSkill: 'Markdown skill', chiudi: 'Close', minuti: function (n) { return 'About ' + n + ' min read.'; },
     condividi: 'Share', prendi: 'Download', versione: ', version ',
-    nuova: function (a, b) { return 'You have ' + a + ': ' + b + ' is here.'; }, ultima: function (a) { return 'You have ' + a + ': it is the latest version.'; }, tocco: 'On tap: open the app right away', chiudiAvviso: 'Close notice'
+    nuova: function (a, b) { return 'You have ' + a + ': ' + b + ' is here.'; }, ultima: function (a) { return 'You have ' + a + ': it is the latest version.'; }, tocco: 'On tap: open the app right away', chiudiAvviso: 'Close notice', impostazioni: 'Settings'
   } : {
     apri: 'Apri', notaTocco: "Oppure tocca di nuovo l'icona.", notaRapido: "Tieni premuta un'icona per rivedere questi dettagli.",
     ios: "Su iPhone si apre nel browser, con dati separati: l'app installata si apre dalla schermata Home.",
@@ -24,7 +24,7 @@
     nonCopiato: 'Copia non riuscita', scarica: 'Scarica .', carico: 'Caricamento', errore: 'File non raggiungibile: riprova con la rete attiva.',
     esempio: 'esempio', tipoSkill: 'skill in Markdown', chiudi: 'Chiudi', minuti: function (n) { return 'Circa ' + n + ' min di lettura.'; },
     condividi: 'Condividi', prendi: 'Scarica', versione: ', versione ',
-    nuova: function (a, b) { return 'Hai la ' + a + ": qui c'è la " + b + '.'; }, ultima: function (a) { return 'Hai la ' + a + ": è l'ultima versione."; }, tocco: "Al tocco: apri subito l'app", chiudiAvviso: 'Chiudi avviso'
+    nuova: function (a, b) { return 'Hai la ' + a + ": qui c'è la " + b + '.'; }, ultima: function (a) { return 'Hai la ' + a + ": è l'ultima versione."; }, tocco: "Al tocco: apri subito l'app", chiudiAvviso: 'Chiudi avviso', impostazioni: 'Impostazioni'
   };
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -76,6 +76,16 @@
   });
   rapido.addEventListener('change', function () { scrivi('board.rapido', rapido.checked ? '1' : '0'); nota(); });
 
+  // Impostazioni: l'ingranaggio apre il riquadro con il tema (la scelta la applica e la ricorda tema.js)
+  var ingranaggio = $('#ingranaggio'), impostazioni = $('#impostazioni');
+  ingranaggio.setAttribute('aria-label', T.impostazioni);
+  function apriImpostazioni(si) { impostazioni.hidden = !si; ingranaggio.setAttribute('aria-expanded', String(si)); }
+  ingranaggio.addEventListener('click', function () { apriImpostazioni(impostazioni.hidden); });
+  $$('input', impostazioni).forEach(function (i) {
+    i.checked = i.value === boardTema.scelto();
+    i.addEventListener('change', function () { boardTema.scegli(i.value); });
+  });
+
   // ---------- riquadro dei dettagli ----------
   var P = $('#pannello'), pIco = $('.p-ico', P), pNome = $('#pNome'), pSotto = $('.p-sotto', P),
       pCorpo = $('.p-corpo', P), pAzioni = $('.p-azioni', P);
@@ -85,6 +95,7 @@
   if (history.state && history.state.pannello) history.replaceState(null, '');
 
   function mostra(v) {
+    apriImpostazioni(false);
     if (!P.classList.contains('aperto')) { try { history.pushState({ pannello: 1 }, ''); } catch (e) {} }
     if (corrente) corrente.setAttribute('aria-expanded', 'false');
     corrente = v;
@@ -307,6 +318,7 @@
     if (lungo) { lungo = false; e.preventDefault(); e.stopPropagation(); }
   }, true);
   document.addEventListener('click', function (e) {
+    if (!e.target.closest('.ingranaggio, .impostazioni')) apriImpostazioni(false);
     var v = e.target.closest('.voce');
     if (v) {
       if (v.classList.contains('app')) {
@@ -323,7 +335,10 @@
     }
     if (!e.target.closest('.pannello, .interruttore, .avviso')) chiudi();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!impostazioni.hidden) { apriImpostazioni(false); ingranaggio.focus(); } else chiudi();
+  });
   var aperta = dettagli && $('.app[data-id="' + dettagli + '"]');
   if (aperta) mostra(aperta);
 

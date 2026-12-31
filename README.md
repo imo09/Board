@@ -1,6 +1,6 @@
 # [board] - tutte le app e le skill nautargo in un posto solo
 
-Versione 1.9. Indirizzo: board.nautargo.com. Sul telefono si installa come "[board]".
+Versione 1.9.1. Indirizzo: board.nautargo.com. Sul telefono si installa come "[board]".
 
 ## File
 
@@ -51,7 +51,7 @@ Tutti i file stanno nella radice del repository, senza cartelle: così si carica
 4. L'indice nel riquadro si costruisce da solo con i titoli `##` di `SKILL.md`.
 5. `data-esempio` aggiunge l'etichetta "esempio" a una skill di prova.
 
-Dopo ogni modifica carica su GitHub i file cambiati. Chi ha [board] aperta vede l'avviso "Aggiornata. Tocca per ricaricare"; altrimenti la trova aggiornata dall'apertura successiva. Perché compaia l'avviso non serve cambiare il nome della cache in `sw.js` (`board-10`): basta che cambi uno dei quattro file. Cambialo quando sostituisci un'icona PNG tenendo lo stesso nome, così la nuova si vede subito.
+Dopo ogni modifica carica su GitHub i file cambiati. Chi ha [board] aperta vede l'avviso "Aggiornata. Tocca per ricaricare"; altrimenti la trova aggiornata dall'apertura successiva. Perché compaia l'avviso non serve cambiare il nome della cache in `sw.js` (`board-11`): basta che cambi uno dei quattro file. Cambialo quando sostituisci un'icona PNG tenendo lo stesso nome, così la nuova si vede subito.
 
 ## giano si aggiorna da solo
 

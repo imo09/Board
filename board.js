@@ -16,7 +16,7 @@
     nonCopiato: 'Copy failed', scarica: 'Download .', carico: 'Loading', errore: 'File not reachable: try again when online.',
     esempio: 'example', tipoSkill: 'Markdown skill', chiudi: 'Close', minuti: function (n) { return 'About ' + n + ' min read.'; },
     condividi: 'Share', prendi: 'Download', versione: ', version ',
-    nuova: function (a, b) { return 'You have ' + a + ': ' + b + ' is here.'; }, ultima: function (a) { return 'You have ' + a + ': it is the latest version.'; }, tocco: 'On tap: open the app right away', chiudiAvviso: 'Close notice', impostazioni: 'Settings'
+    nuova: function (a, b) { return 'You have ' + a + ': ' + b + ' is here.'; }, ultima: function (a) { return 'You have ' + a + ': it is the latest version.'; }, chiudiAvviso: 'Close notice', impostazioni: 'Settings'
   } : {
     apri: 'Apri', notaTocco: "Oppure tocca di nuovo l'icona.", notaRapido: "Tieni premuta un'icona per rivedere questi dettagli.",
     ios: "Su iPhone si apre nel browser, con dati separati: l'app installata si apre dalla schermata Home.",
@@ -24,7 +24,7 @@
     nonCopiato: 'Copia non riuscita', scarica: 'Scarica .', carico: 'Caricamento', errore: 'File non raggiungibile: riprova con la rete attiva.',
     esempio: 'esempio', tipoSkill: 'skill in Markdown', chiudi: 'Chiudi', minuti: function (n) { return 'Circa ' + n + ' min di lettura.'; },
     condividi: 'Condividi', prendi: 'Scarica', versione: ', versione ',
-    nuova: function (a, b) { return 'Hai la ' + a + ": qui c'è la " + b + '.'; }, ultima: function (a) { return 'Hai la ' + a + ": è l'ultima versione."; }, tocco: "Al tocco: apri subito l'app", chiudiAvviso: 'Chiudi avviso', impostazioni: 'Impostazioni'
+    nuova: function (a, b) { return 'Hai la ' + a + ": qui c'è la " + b + '.'; }, ultima: function (a) { return 'Hai la ' + a + ": è l'ultima versione."; }, chiudiAvviso: 'Chiudi avviso', impostazioni: 'Impostazioni'
   };
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -64,24 +64,18 @@
     else if (e.target.closest('.avviso-testo')) location.reload();
   });
 
-  // Interruttore "Al tocco": Dettagli (spento) o Apri (acceso). Stessa impostazione salvata del vecchio "Apri al primo tocco"
-  var rapido = $('#rapido'), scelta = rapido.parentNode;
-  rapido.checked = leggi('board.rapido') === '1';
-  rapido.setAttribute('aria-label', T.tocco);
-  // col dito o col mouse vale la metà toccata, non lo scambio: toccare "Dettagli" lascia Dettagli
-  rapido.addEventListener('click', function (e) {
-    if (!e.detail) return;
-    var r = scelta.getBoundingClientRect();
-    rapido.checked = e.clientX > r.left + r.width / 2;
-  });
-  rapido.addEventListener('change', function () { scrivi('board.rapido', rapido.checked ? '1' : '0'); nota(); });
-
-  // Impostazioni: l'ingranaggio apre il riquadro con il tema (la scelta la applica e la ricorda tema.js)
+  // Impostazioni: l'ingranaggio apre il riquadro con "Al tocco" e il tema (il tema lo applica e lo ricorda tema.js)
   var ingranaggio = $('#ingranaggio'), impostazioni = $('#impostazioni');
   ingranaggio.setAttribute('aria-label', T.impostazioni);
   function apriImpostazioni(si) { impostazioni.hidden = !si; ingranaggio.setAttribute('aria-expanded', String(si)); }
   ingranaggio.addEventListener('click', function () { apriImpostazioni(impostazioni.hidden); });
-  $$('input', impostazioni).forEach(function (i) {
+  // Al tocco: Dettagli (0, predefinito) o Apri (1), ricordato sul dispositivo
+  var rapido = leggi('board.rapido') === '1';
+  $$('[name=tocco]', impostazioni).forEach(function (i) {
+    i.checked = (i.value === '1') === rapido;
+    i.addEventListener('change', function () { rapido = i.value === '1'; scrivi('board.rapido', i.value); nota(); });
+  });
+  $$('[name=tema]', impostazioni).forEach(function (i) {
     i.checked = i.value === boardTema.scelto();
     i.addEventListener('change', function () { boardTema.scegli(i.value); });
   });
@@ -154,7 +148,7 @@
     return false;
   }
   function categoria(v) { var cat = v.closest('.categoria'); return cat ? $('.sez-titolo', cat).textContent + ' - ' : ''; }
-  function nota() { var n = $('#pNota'); if (n) n.textContent = rapido.checked && !(corrente && daScaricare(corrente)) ? T.notaRapido : T.notaTocco; }
+  function nota() { var n = $('#pNota'); if (n) n.textContent = rapido && !(corrente && daScaricare(corrente)) ? T.notaRapido : T.notaTocco; }
 
   function dettagliSkill(v) {
     // si scarica il file della skill: il .skill con tutti i file collegati, oppure il solo .md
@@ -293,7 +287,7 @@
   });
 
   // ---------- tocchi ----------
-  // Tocco: dettagli (oppure apre subito, se l'interruttore è acceso). Secondo tocco sulla stessa voce: apre l'app o legge tutta la skill.
+  // Tocco: dettagli (oppure apre subito, se "Al tocco" è su Apri). Secondo tocco sulla stessa voce: apre l'app o legge tutta la skill.
   // Pressione lunga o clic destro: sempre i dettagli.
   var lungo = false, timer = null, x0 = 0, y0 = 0;
   document.addEventListener('pointerdown', function (e) {
@@ -322,8 +316,8 @@
     var v = e.target.closest('.voce');
     if (v) {
       if (v.classList.contains('app')) {
-        // un file da scaricare mostra sempre prima i dettagli, anche con l'interruttore su Apri
-        if ((rapido.checked && !daScaricare(v)) || corrente === v || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        // un file da scaricare mostra sempre prima i dettagli, anche con "Al tocco" su Apri
+        if ((rapido && !daScaricare(v)) || corrente === v || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         mostra(v);
       } else if (corrente === v) {
@@ -333,7 +327,7 @@
       }
       return;
     }
-    if (!e.target.closest('.pannello, .interruttore, .avviso')) chiudi();
+    if (!e.target.closest('.pannello, .ingranaggio, .impostazioni, .avviso')) chiudi();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

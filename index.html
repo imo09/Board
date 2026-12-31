@@ -56,14 +56,15 @@ header{position:relative;display:grid;grid-template-columns:minmax(max-content,1
   box-shadow:0 0 0 1px var(--bordo),0 12px 32px rgba(0,0,0,.18)}
 .impostazioni[hidden]{display:none}
 .impostazioni fieldset{border:0;min-width:0}
+.impostazioni fieldset+fieldset{margin-top:16px}
 .impostazioni legend{margin-bottom:10px;font-family:var(--marchio);font-weight:600;font-size:15px;line-height:1;color:var(--tenue)}
-.temi{display:flex;padding:2px;border-radius:99px;background:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
-.temi label{position:relative;cursor:pointer}
-.temi input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.temi span{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;font-family:var(--marchio);font-weight:600;font-size:13px;
+.opzioni{display:flex;padding:2px;border-radius:99px;background:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
+.opzioni label{position:relative;flex:1;cursor:pointer}
+.opzioni input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opzioni span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:99px;font-family:var(--marchio);font-weight:600;font-size:13px;
   color:var(--tenue);white-space:nowrap}
-.temi input:checked+span{background:var(--foglio);color:var(--inchiostro);box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 1px var(--bordo)}
-.temi input:focus-visible+span{box-shadow:0 0 0 2px var(--accento)}
+.opzioni input:checked+span{background:var(--foglio);color:var(--inchiostro);box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 1px var(--bordo)}
+.opzioni input:focus-visible+span{box-shadow:0 0 0 2px var(--accento)}
 
 /* sezioni */
 .sezione{margin-top:26px}
@@ -83,19 +84,6 @@ header{position:relative;display:grid;grid-template-columns:minmax(max-content,1
 .avviso-chiudi{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--tenue);cursor:pointer;display:grid;place-items:center}
 .avviso-chiudi svg{width:18px;height:18px}
 .avviso button:focus-visible{outline:2px solid var(--accento);outline-offset:-2px}
-
-/* interruttore "Al tocco": due posizioni scritte, Dettagli e Apri */
-.interruttore{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:16px;font-size:13px;color:var(--tenue);user-select:none;-webkit-user-select:none}
-.scelta{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:99px;
-  background:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
-.scelta input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.cursore{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:99px;background:var(--foglio);
-  box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 1px var(--bordo);transition:transform .2s}
-.pos{position:relative;z-index:1;padding:5px 12px 6px;text-align:center;font-family:var(--marchio);font-weight:600;font-size:13px;line-height:1.2;
-  color:var(--tenue);white-space:nowrap;transition:color .2s}
-.scelta input:checked~.cursore{transform:translateX(100%)}
-.scelta input:not(:checked)~.pos-dettagli,.scelta input:checked~.pos-apri{color:var(--inchiostro)}
-.scelta input:focus-visible~.cursore{box-shadow:0 0 0 2px var(--accento)}
 
 /* voci: app e skill */
 .voce{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;outline:none}
@@ -190,8 +178,7 @@ footer a{text-underline-offset:3px}
   .app .ico{width:min(76px,100%)}
   /* tablet e computer: le categorie si affiancano, due o più colonne secondo lo spazio (anche con il riquadro aperto) */
   .colonna{max-width:760px}
-  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px;align-items:stretch}
-  main>.interruttore{grid-column:1/-1;margin-bottom:-6px}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px;align-items:stretch;margin-top:22px}
   .categoria{margin-top:0;padding:18px 18px 20px}
   .pannello{left:auto;top:0;width:400px;max-height:none;border-radius:0;transform:translateX(105%);
     box-shadow:-1px 0 0 var(--bordo),-12px 0 40px rgba(0,0,0,.12);padding-top:env(safe-area-inset-top)}
@@ -203,7 +190,7 @@ footer a{text-underline-offset:3px}
 /* telefoni: la barra si stringe perché [board] resti al centro senza toccare nautargo */
 @media (max-width:409px){.marchio{font-size:21px} .nautargo{gap:9px} .nautargo svg{width:20px;height:31px} .titolo{font-size:16px}}
 @media (max-width:374px){.marchio{font-size:18px} .nautargo{gap:7px} .nautargo svg{width:18px;height:28px} .titolo{font-size:15px}
-  .interruttore{font-size:12px;gap:8px} .pos{padding:5px 10px 6px;font-size:12.5px} .categoria{padding:12px 12px 14px}}
+  .categoria{padding:12px 12px 14px}}
 @media (max-width:339px){.marchio{font-size:17px} .nautargo{gap:6px} .nautargo svg{width:16px;height:25px} .titolo{font-size:14px}
   .griglia{gap:18px 6px} .app .nm{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -235,8 +222,15 @@ footer a{text-underline-offset:3px}
   <button class="ingranaggio" id="ingranaggio" type="button" aria-label="Impostazioni" aria-expanded="false" aria-controls="impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M10.34 5.20L10.50 2.72L13.50 2.72L13.66 5.20L15.63 6.02L17.50 4.38L19.62 6.50L17.98 8.37L18.80 10.34L21.28 10.50L21.28 13.50L18.80 13.66L17.98 15.63L19.62 17.50L17.50 19.62L15.63 17.98L13.66 18.80L13.50 21.28L10.50 21.28L10.34 18.80L8.37 17.98L6.50 19.62L4.38 17.50L6.02 15.63L5.20 13.66L2.72 13.50L2.72 10.50L5.20 10.34L6.02 8.37L4.38 6.50L6.50 4.38L8.37 6.02Z"/></svg></button>
   <div class="impostazioni" id="impostazioni" hidden>
     <fieldset>
+      <legend data-en="On tap">Al tocco</legend>
+      <div class="opzioni">
+        <label><input type="radio" name="tocco" value="0"><span data-en="Details">Dettagli</span></label>
+        <label><input type="radio" name="tocco" value="1"><span data-en="Open">Apri</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
       <legend data-en="Theme">Tema</legend>
-      <div class="temi">
+      <div class="opzioni">
         <label><input type="radio" name="tema" value="auto"><span data-en="Automatic">Automatico</span></label>
         <label><input type="radio" name="tema" value="chiaro"><span data-en="Light">Chiaro</span></label>
         <label><input type="radio" name="tema" value="scuro"><span data-en="Dark">Scuro</span></label>
@@ -251,17 +245,6 @@ footer a{text-underline-offset:3px}
 </div>
 
 <main>
-
-<!-- Interruttore "Al tocco": Dettagli (predefinito) o Apri. Vale per le app; le skill aprono sempre i dettagli. -->
-<div class="interruttore">
-  <span data-en="On tap">Al tocco</span>
-  <span class="scelta">
-    <input type="checkbox" id="rapido" role="switch">
-    <span class="cursore" aria-hidden="true"></span>
-    <span class="pos pos-dettagli" aria-hidden="true" data-en="Details">Dettagli</span>
-    <span class="pos pos-apri" aria-hidden="true" data-en="Open">Apri</span>
-  </span>
-</div>
 
 <!-- ============ APP E SKILL ============
      Una <section class="categoria"> per categoria, nell'ordine in cui compaiono: titolo nell'<h2> (data-en = testo inglese).
@@ -339,20 +322,15 @@ footer a{text-underline-offset:3px}
   <ul class="griglia">
 
     <li><a class="voce app" data-id="sestante" href="https://sestante.nautargo.com/" aria-controls="pannello" aria-expanded="false">
-      <span class="ico"><svg viewBox="4 4 64 64" aria-hidden="true">
-        <defs><clipPath id="sestanteTaglio"><rect x="4" y="4" width="64" height="64"/></clipPath></defs>
-        <rect x="4" y="4" width="64" height="64" fill="#0E1D2A"/>
-        <circle cx="46" cy="27" r="11" fill="#E8A867" opacity=".2"/>
-        <circle cx="46" cy="27" r="4.5" fill="#E8A867"/>
-        <g clip-path="url(#sestanteTaglio)"><path d="M-4 54 C 18 42, 46 42, 76 52 L76 80 L-4 80 Z" fill="#E9EDEC"/></g>
-      </svg></span>
+      <span class="ico"><img src="sestante.png" alt="" width="192" height="192" draggable="false"></span>
       <span class="nm">sestante</span></a>
       <template class="info">
-        <p class="p-desc" data-en="Personal finances with envelopes and goals, with no bank link and no cloud.">Le finanze personali con buste e traguardi, senza banca collegata né cloud.</p>
+        <p class="p-desc" data-en="Personal finances in three tenses, past, present and future, with no bank link.">Le finanze personali in tre tempi, passato, presente e futuro, senza banca collegata.</p>
         <ul>
-          <li data-en="All income flows into the Riserva, your reserve.">Tutte le entrate arrivano nella Riserva.</li>
-          <li data-en="Fondi are spending envelopes that refill on their own; Stelle are goals with an amount and a date.">I Fondi sono buste per le spese che si ricaricano da sole; le Stelle sono traguardi con una cifra e una data.</li>
-          <li data-en="With the Punto you check your figures against reality now and then.">Con il Punto confronti ogni tanto i conti con la realtà.</li>
+          <li data-en="All income flows into the Riserva, your reserve, which refills the Fondi, your spending envelopes.">Tutte le entrate arrivano nella Riserva, che ricarica i Fondi, le buste per le spese.</li>
+          <li data-en="Stelle are goals with an amount and a date; the Cometa sets money aside for recurring expenses.">Le Stelle sono traguardi con una cifra e una data; la Cometa mette da parte la quota per le spese che tornano.</li>
+          <li data-en="The future view shows the forecast month by month; with the Punto you check your figures against reality.">Il Futuro mostra la previsione mese per mese; con il Punto confronti i conti con la realtà.</li>
+          <li data-en="Your data stays on the device and, if you like, in your own Dropbox.">I dati restano sul dispositivo e, se vuoi, sul tuo Dropbox.</li>
         </ul>
       </template>
     </li>
@@ -475,8 +453,9 @@ footer a{text-underline-offset:3px}
         <p class="p-desc" data-en="The sommelier course, to read and to review.">Il corso da sommelier, da leggere e da ripassare.</p>
         <ul>
           <li data-en="Read full chapters or just the key points, with notes, bookmarks and a highlighter.">Leggi i capitoli per intero o solo i punti da ricordare, con note, segnalibri ed evidenziatore.</li>
-          <li data-en="Quizzes by chapter or at random: each answer links back to the text, and mistakes come back for review.">Quiz per capitolo o a caso: ogni risposta riporta al passaggio del testo, e gli errori tornano nel ripasso.</li>
+          <li data-en="Over two thousand questions, by chapter or at random: each answer links back to the text, and mistakes come back for review.">Oltre duemila domande, per capitolo o a caso: ogni risposta riporta al passaggio del testo, e gli errori tornano nel ripasso.</li>
           <li data-en="Progress chapter by chapter and a tasting sheet to fill in.">Progressi capitolo per capitolo e una scheda di degustazione da compilare.</li>
+          <li data-en="If you like, progress and notes follow you to other devices through your own Dropbox.">Se vuoi, progressi e note ti seguono su altri dispositivi con il tuo Dropbox.</li>
         </ul>
       </template>
     </li>
@@ -485,11 +464,12 @@ footer a{text-underline-offset:3px}
       <span class="ico"><img src="eng.png" alt="" width="192" height="192" draggable="false"></span>
       <span class="nm">eng</span></a>
       <template class="info">
-        <p class="p-desc" data-en="English grammar, lesson by lesson.">La grammatica inglese, lezione per lezione.</p>
+        <p class="p-desc" data-en="English grammar, lesson by lesson: study the rule, then type the answer.">La grammatica inglese, lezione per lezione: studi la regola e scrivi la risposta.</p>
         <ul>
-          <li data-en="The theory of 17 lessons, in short or in full, with colour-coded verbs and signal words.">La teoria di 17 lezioni, in breve o per intero, con verbi e parole segnale a colori.</li>
+          <li data-en="Seventeen lessons, in short or in full, with verbs and signal words highlighted.">Diciassette lezioni, in sintesi o per intero, con i verbi e le parole segnale evidenziati.</li>
+          <li data-en="Tenses lays out every verb tense, active and passive, on a timeline.">Tenses mette tutti i tempi verbali, attivi e passivi, su una linea del tempo.</li>
           <li data-en="Vocabulary, British pronunciation and irregular verbs in one searchable list.">Vocaboli, pronuncia britannica e verbi irregolari in un solo elenco con ricerca.</li>
-          <li data-en="Exercises where you type the answer, with keys and mistakes to review.">Esercizi in cui scrivi la risposta, con le soluzioni e gli errori da rivedere.</li>
+          <li data-en="Ten sentences, full exercises or a review of your mistakes, with a link back to the rule.">Dieci frasi, esercizi interi o un ripasso degli errori, con il rimando alla regola.</li>
         </ul>
       </template>
     </li>
@@ -503,6 +483,20 @@ footer a{text-underline-offset:3px}
           <li data-en="Pick your typical week and log meals and weight: a meal as planned takes one tap.">Scegli la settimana tipo e segna pasti e peso: un pasto come previsto è un tocco.</li>
           <li data-en="Guided gym sessions, with a card for each exercise.">Sedute di palestra guidate, con le schede degli esercizi.</li>
           <li data-en="Every week it compares weigh-ins and log and, if needed, suggests a change: you decide.">Ogni settimana confronta pesate e registro e, se serve, propone cosa cambiare: decidi tu.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="faro" href="https://faro.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="faro.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">faro</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="A light on your prevention: advice by age and your health documents in order.">Una luce sulla tua prevenzione: consigli per età e documenti sanitari in ordine.</p>
+        <ul>
+          <li data-en="Prevention advice by age and sex, each with its source.">Consigli di prevenzione per età e sesso, ognuno con la sua fonte.</li>
+          <li data-en="Quadro shows where you stand; Rotta lines up past and upcoming steps.">Quadro mostra a che punto sei; Rotta mette in fila le tappe passate e quelle in arrivo.</li>
+          <li data-en="Photos and PDFs in folders, to take to your doctor in a single PDF.">Foto e PDF in cartelle, da portare al medico in un solo PDF.</li>
+          <li data-en="No account: your data stays on the device. It is not a doctor and does not replace one.">Nessun account: i dati restano sul dispositivo. Non è un medico e non lo sostituisce.</li>
         </ul>
       </template>
     </li>
@@ -525,15 +519,16 @@ footer a{text-underline-offset:3px}
   <h2 class="sez-titolo" data-en="Productivity">Produttività</h2>
   <ul class="griglia">
 
-    <li><a class="voce app" data-id="hora" href="https://hora.nautargo.com/" aria-controls="pannello" aria-expanded="false">
-      <span class="ico"><img src="hora.png" alt="" width="192" height="192" draggable="false"></span>
-      <span class="nm">hora</span></a>
+    <li><a class="voce app" data-id="zenit" href="https://zenit.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="zenit.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">zenit</span></a>
       <template class="info">
-        <p class="p-desc" data-en="A calm calendar that stays on your device.">Un calendario calmo, che resta sul tuo dispositivo.</p>
+        <p class="p-desc" data-en="A calm calendar that stays on your device. It used to be called hora.">Un calendario calmo, che resta sul tuo dispositivo. Prima si chiamava hora.</p>
         <ul>
-          <li data-en="Events, reminders, alarms and tasks, sorted by category.">Eventi, promemoria, sveglie e attività, divisi per categoria.</li>
-          <li data-en="Add things by hand, by voice or from Claude.">Si inserisce a mano, a voce o da Claude.</li>
-          <li data-en="Repeats and alerts before each appointment.">Ripetizioni e avvisi prima di ogni impegno.</li>
+          <li data-en="Events, reminders, alarms and to-dos, sorted by category, from day to month.">Eventi, promemoria, sveglie e cose da fare, divisi per categoria, dal giorno al mese.</li>
+          <li data-en="Add things by hand, by voice or from a photo. The assistant, with your own key, suggests changes and waits for your confirmation.">Si inserisce a mano, a voce o con una foto. L'assistente, con la tua chiave, propone le modifiche e aspetta la conferma.</li>
+          <li data-en="Repeats, alerts before each appointment and notes linked in folio.">Ripetizioni, avvisi prima di ogni impegno e note collegate in folio.</li>
+          <li data-en="If you like, it syncs through your own Dropbox.">Se vuoi, si sincronizza con il tuo Dropbox.</li>
         </ul>
       </template>
     </li>
@@ -573,6 +568,20 @@ footer a{text-underline-offset:3px}
           <li data-en="Activities, Gantt and network, with multiple critical paths and preview rescheduling.">Attività, Gantt e reticolo, con percorsi critici multipli e ricalcolo in anteprima.</li>
           <li data-en="Costs, baselines and Earned Value, with 14 quality checks on the DCMA model.">Costi, baseline ed Earned Value, con 14 controlli di qualità sul modello DCMA.</li>
           <li data-en="Exchange with P6 and MS Project (XER and XML), Excel and PDF.">Scambio con P6 e MS Project (XER e XML), Excel e PDF.</li>
+        </ul>
+      </template>
+    </li>
+
+    <li><a class="voce app" data-id="lucido" href="https://lucido.nautargo.com/" aria-controls="pannello" aria-expanded="false">
+      <span class="ico"><img src="lucido.png" alt="" width="192" height="192" draggable="false"></span>
+      <span class="nm">lucido</span></a>
+      <template class="info">
+        <p class="p-desc" data-en="Two-dimensional technical drawing for construction, by hand and with an assistant.">Disegno tecnico in due dimensioni per l'edilizia, a mano e con un assistente.</p>
+        <ul>
+          <li data-en="Walls, doors, windows, dimensions and hatches, with AutoCAD shortcuts.">Muri, porte, finestre, quote e tratteggi, con le sigle di AutoCAD.</li>
+          <li data-en="The assistant, with your own key, suggests changes: you decide whether to accept them.">L'assistente, con la tua chiave, propone le modifiche: decidi tu se accettarle.</li>
+          <li data-en="Reads and writes DXF and DWG; images and PDFs can sit under the drawing as a base.">Legge e scrive DXF e DWG; immagini e PDF si mettono sotto il disegno come base.</li>
+          <li data-en="Draw on a computer; view on tablet and phone. First version, still being tested.">Si disegna al computer; su tablet e telefono si consulta. Prima versione, in prova.</li>
         </ul>
       </template>
     </li>
@@ -657,7 +666,7 @@ footer a{text-underline-offset:3px}
 
 </main>
 
-<footer>[board] 1.8.1 - <a href="https://nautargo.com/">nautargo.com</a></footer>
+<footer>[board] 1.9 - <a href="https://nautargo.com/">nautargo.com</a></footer>
 
 </div>
 
